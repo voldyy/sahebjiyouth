@@ -180,7 +180,7 @@
                         <label class="form-label">Zip / Postal Code <span class="text-red-500">*</span></label>
                         <input type="text" id="lookup-zip" class="glass-input w-full p-4" placeholder="Start typing your zip code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]*" oninput="handleZipLookupInput()" onfocus="handleZipLookupInput()">
                         <div id="lookup-status" class="text-xs text-gray-400 mt-2 ml-1">Loading lookup list...</div>
-                        <div id="lookup-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white border border-orange-100 rounded-2xl shadow-xl overflow-hidden z-30 max-h-72 overflow-y-auto"></div>
+                        <div id="lookup-results" class="hidden mt-2 bg-white border border-orange-100 rounded-2xl shadow-xl overflow-hidden sm:max-h-72 sm:overflow-y-auto overscroll-contain"></div>
                     </div>
 
                     <div id="selected-lookup-card" class="hidden bg-yylr-skyLight border border-blue-100 rounded-xl p-4">
