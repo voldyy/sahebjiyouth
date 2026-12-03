@@ -6,6 +6,7 @@ import { createMealState } from "./meal-state.js";
 import { createMealSurvey } from "./meal-survey.js";
 import { createLocalMeals } from "./local-meals.js";
 import { verifyTwilioSignature, signTwilioRequest } from "./twilio-webhook.js";
+import { addressFollowUpNeeded, sendAddressFollowUp } from "./address-reply.js";
 import { withLodgingNotices } from "../src/lib/lodgingNotifications.js";
 import { alarmStopped, shouldSetAlarm } from "./alarm-schedule.js";
 
@@ -45,7 +46,7 @@ async function boundedText(request, max) {
 async function boundedJson(request, max) { return JSON.parse(await boundedText(request, max) || "{}"); }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin");
     const headers = { "Cache-Control": "no-store", "Vary": "Origin", "X-Content-Type-Options": "nosniff" };
     if (origin && !allowedOrigins.has(origin)) return Response.json(fail("Origin not allowed."), { status: 403, headers });
@@ -76,6 +77,12 @@ export default {
         const forwardUrl = "https://app.chatwoot.com/twilio/callback";
         const response = await fetch(forwardUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Twilio-Signature": await signTwilioRequest(forwardUrl, params, env.TWILIO_AUTH_TOKEN) }, body, signal: AbortSignal.timeout(10000), redirect: "manual" });
         if (response.status >= 300 && response.status < 400) { await response.body?.cancel(); return new Response("Inbox redirect rejected", { status: 502, headers }); }
+        // Mailing-address check: thank a "Yes", ask a "No" for the new address. Sent only after the inbox accepted the
+        // tap, so a Twilio retry of a failed delivery does not send the follow-up twice.
+        if (response.ok && !mealFailed && addressFollowUpNeeded(params)) {
+          const followUp = sendAddressFollowUp(env, params).catch(() => console.error(JSON.stringify({ event: "address_follow_up_failed" })));
+          if (ctx?.waitUntil) ctx.waitUntil(followUp); else await followUp;
+        }
         // A meal failure must not prevent delivery to the existing inbox.
         // Signal the error after forwarding so Twilio can retry the same SID.
         if (mealFailed) { await response.body?.cancel(); return new Response("Meal reply recording unavailable", { status: 503, headers }); }
