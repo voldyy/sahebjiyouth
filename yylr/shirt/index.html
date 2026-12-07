@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YYLR 2026 · Quarter-Zip Size</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    colors: {
+                        yylr: {
+                            primary: '#9A5A18',
+                            dark: '#2F2418',
+                            amber: '#F2B84B',
+                            gold: '#F8D06A',
+                            softOrange: '#FFF1DE',
+                            sky: '#38BDF8',
+                            skyLight: '#EAF8FF',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                @apply bg-white/90 backdrop-blur-xl border border-white/70 shadow-[0_24px_70px_rgba(154,90,24,0.14)];
+            }
+            .glass-panel {
+                @apply bg-white/80 border border-orange-100 rounded-xl p-5 shadow-sm;
+            }
+            .glass-input {
+                @apply bg-white/85 border border-orange-100 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-yylr-sky/50 focus:border-yylr-sky focus:bg-white transition-all duration-300 rounded-xl;
+            }
+            .btn-primary {
+                @apply bg-gradient-to-r from-yylr-primary via-yylr-amber to-yylr-gold text-white font-black py-3 px-6 rounded-xl shadow-lg hover:shadow-orange-300/50 transform hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wider text-sm;
+            }
+            .btn-secondary {
+                @apply bg-white text-gray-600 font-bold py-3 px-6 rounded-xl border border-orange-100 hover:bg-orange-50 hover:text-yylr-dark transition-all duration-300 uppercase tracking-wider text-sm;
+            }
+            .section-title {
+                @apply font-serif text-2xl md:text-3xl text-yylr-dark mb-2;
+            }
+            .form-label {
+                @apply block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 ml-1;
+            }
+            .data-label {
+                @apply text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1;
+            }
+            .data-value {
+                @apply text-xl font-bold text-gray-800 break-words leading-tight;
+            }
+            .consent-box::-webkit-scrollbar { width: 6px; }
+            .consent-box::-webkit-scrollbar-track { background: #f1f1f1; }
+            .consent-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff9ef 0%, #fff6e8 44%, #ebf9ff 100%);
+        }
+
+        #retreat-scene {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero-copy strong {
+            color: #8a4f13;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mobile-actions {
+                flex-direction: column;
+            }
+
+            .mobile-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden font-sans text-gray-700">
+
+    <canvas id="retreat-scene" aria-hidden="true"></canvas>
+
+    <div class="container mx-auto px-4 py-8 md:py-12 max-w-4xl relative z-10">
+
+        <div class="text-center mb-8 md:mb-10 animate-fade-in-up">
+            <div class="inline-flex items-center justify-center h-24 w-56 max-w-[72vw] rounded-2xl bg-white/85 border border-orange-100 shadow-sm mb-4 p-4">
+                <img src="../amlogo_sm.png" alt="Anoopam Mission Logo" class="h-full w-full object-contain">
+            </div>
+            <h1 class="font-serif text-4xl md:text-6xl text-yylr-primary font-bold mt-5 mb-4 leading-tight">Yogi Youth Leadership Retreat</h1>
+            <div class="w-16 h-px bg-yylr-primary/20 mx-auto mb-7"></div>
+
+
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-2 text-xs md:text-sm font-black text-yylr-dark uppercase tracking-widest bg-white/80 py-3 px-4 rounded-xl shadow-sm border border-orange-100">
+                <span>December 25-30, 2026</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-yylr-primary mx-2"></span>
+                <span>Richmond, VA</span>
+            </div>
+        </div>
+
+
+        <div class="glass rounded-2xl p-5 md:p-10 relative overflow-hidden animate-fade-in-up" style="animation-delay: 0.2s;">
+
+            <div id="step-loading" class="step-content block text-center py-10">
+                <div class="w-12 h-12 border-4 border-gray-100 border-t-yylr-primary rounded-full animate-spin mx-auto"></div>
+                <p id="loading-text" class="mt-4 text-yylr-primary font-bold text-sm tracking-widest animate-pulse">SAVING YOUR SIZE...</p>
+            </div>
+
+            <div id="step-error" class="step-content hidden text-center py-10">
+                <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="material-icons text-4xl text-yylr-primary">link_off</span>
+                </div>
+                <h2 class="font-serif text-3xl text-gray-800 mb-4">We couldn't update your size</h2>
+                <p id="error-message" class="text-gray-600 mb-2 max-w-md mx-auto">This link is not valid. Please use the link from your most recent YYLR email.</p>
+                <p class="text-gray-500 text-sm max-w-md mx-auto">If it still doesn't work, reply to your YYLR email and the team will help.</p>
+            </div>
+
+            <div id="step-done" class="step-content hidden text-center py-6">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="material-icons text-4xl text-green-600">check</span>
+                </div>
+                <h2 id="done-title" class="font-serif text-3xl text-gray-800 mb-3">Size Updated!</h2>
+                <p class="text-gray-600 mb-6">Jai Swaminarayan<span id="done-name"></span>!</p>
+                <div class="inline-flex flex-col items-center bg-gradient-to-r from-yylr-softOrange to-yylr-skyLight border-2 border-yylr-sky/50 rounded-2xl px-10 py-5 shadow-sm mb-3">
+                    <span class="data-label">Your quarter-zip size</span>
+                    <span id="done-size" class="font-serif text-5xl font-bold text-yylr-primary leading-none mt-1">--</span>
+                    <span id="done-size-name" class="text-sm font-bold text-yylr-dark mt-2">--</span>
+                </div>
+                <p id="done-detail" class="text-gray-600 text-sm max-w-md mx-auto mb-8"></p>
+
+                <div class="border-t border-orange-100 pt-6">
+                    <p class="form-label text-center mb-3">Need a different size? Tap it below</p>
+                    <div id="size-grid" class="grid grid-cols-5 gap-2 max-w-md mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-8 text-left">
+                    <div class="glass-panel">
+                        <div class="flex items-center gap-2 font-bold text-yylr-dark mb-1"><span class="material-icons text-yylr-primary">redeem</span>White Elephant</div>
+                        <p class="text-sm text-gray-600">Bring one wrapped gift worth <strong>$20&ndash;$30</strong> for the gift exchange.</p>
+                    </div>
+                    <div class="glass-panel">
+                        <div class="flex items-center gap-2 font-bold text-yylr-dark mb-1"><span class="material-icons text-yylr-sky">ac_unit</span>Pack Warm</div>
+                        <p class="text-sm text-gray-600">It will be cold in Richmond. Bring a heavy jacket, layers, and a hat if possible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12 text-gray-400 text-xs font-sans">
+            <p>Anoopam Mission &copy; 2026</p>
+        </div>
+    </div>
+
+    <script>
+        const YYLR_REGISTER_API_URL = "https://script.google.com/macros/s/AKfycbx87DdGyYj-IF7A_Z3rsuZwj926YtG_19QqIib2rZutpu_PC7aS-ICDmOF410Y0j9XQdg/exec";
+        const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
+        const SIZE_NAMES = { S: 'Small', M: 'Medium', L: 'Large', XL: 'X-Large', '2XL': '2X-Large' };
+        const params = new URLSearchParams(window.location.search);
+        const TOKEN = (params.get('t') || '').trim();
+        let currentSize = '';
+
+        function initRetreatScene() {
+            const canvas = document.getElementById('retreat-scene');
+            if (!canvas || !window.THREE) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.z = 12;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const group = new THREE.Group();
+            scene.add(group);
+
+            const makeRibbon = (color, yOffset, zOffset) => {
+                const segments = 80;
+                const positions = new Float32Array(segments * 3);
+                const geometry = new THREE.BufferGeometry();
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                const material = new THREE.LineBasicMaterial({
+                    color,
+                    transparent: true,
+                    opacity: 0.32,
+                });
+                const line = new THREE.Line(geometry, material);
+                line.userData = { yOffset, zOffset, segments };
+                group.add(line);
+                return line;
+            };
+
+            const ribbons = [
+                makeRibbon(0xf2b84b, -2.7, -2),
+                makeRibbon(0xf8d06a, -1.8, -3),
+                makeRibbon(0x38bdf8, -0.9, -4),
+            ];
+
+            const particleCount = window.innerWidth < 640 ? 70 : 130;
+            const particlePositions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                particlePositions[i * 3] = (Math.random() - 0.5) * 18;
+                particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+                particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+            }
+            const particleGeometry = new THREE.BufferGeometry();
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+            const particles = new THREE.Points(
+                particleGeometry,
+                new THREE.PointsMaterial({
+                    color: 0xd9902d,
+                    size: 0.055,
+                    transparent: true,
+                    opacity: 0.45,
+                })
+            );
+            scene.add(particles);
+
+            const updateRibbons = (time) => {
+                const width = window.innerWidth < 640 ? 9 : 14;
+                ribbons.forEach((line, index) => {
+                    const { segments, yOffset, zOffset } = line.userData;
+                    const positions = line.geometry.attributes.position.array;
+                    for (let i = 0; i < segments; i++) {
+                        const progress = i / (segments - 1);
+                        const x = (progress - 0.5) * width;
+                        const y = yOffset + Math.sin(progress * Math.PI * 2 + time + index) * 0.32;
+                        positions[i * 3] = x;
+                        positions[i * 3 + 1] = y;
+                        positions[i * 3 + 2] = zOffset;
+                    }
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+            };
+
+            let animationFrame;
+            const animate = (timeMs) => {
+                const time = timeMs * 0.00045;
+                group.rotation.z = Math.sin(time * 0.7) * 0.025;
+                particles.rotation.y = time * 0.06;
+                particles.rotation.x = Math.sin(time * 0.4) * 0.035;
+                updateRibbons(time);
+                renderer.render(scene, camera);
+                animationFrame = requestAnimationFrame(animate);
+            };
+
+            const handleResize = () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            };
+
+            window.addEventListener('resize', handleResize);
+            animate(0);
+
+            window.addEventListener('beforeunload', () => {
+                cancelAnimationFrame(animationFrame);
+                window.removeEventListener('resize', handleResize);
+                renderer.dispose();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initRetreatScene();
+            const size = (params.get('s') || '').trim().toUpperCase();
+            if (!/^[a-f0-9]{32}$/i.test(TOKEN)) { showError(); return; }
+            if (SIZES.includes(size)) saveSize(size);
+            else showError("Please choose a size from your YYLR email.");
+        });
+
+        function show(id) {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showError(message) {
+            if (message) document.getElementById('error-message').innerText = message;
+            show('step-error');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('size-grid');
+            grid.innerHTML = '';
+            SIZES.forEach(s => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                const on = s === currentSize;
+                b.className = 'rounded-xl border-2 py-3 font-serif text-xl font-bold transition-all ' +
+                    (on ? 'border-yylr-primary bg-gradient-to-br from-yylr-primary to-yylr-amber text-white shadow-md'
+                        : 'border-yylr-gold bg-[#FFF8EC] text-yylr-dark hover:border-yylr-primary');
+                b.innerHTML = s + (on ? '<span class="block text-xs font-sans">&#10003;</span>' : '<span class="block text-xs">&nbsp;</span>');
+                b.onclick = () => { if (s !== currentSize) saveSize(s); };
+                grid.appendChild(b);
+            });
+        }
+
+        async function saveSize(size) {
+            document.getElementById('loading-text').innerText = 'SAVING YOUR SIZE...';
+            show('step-loading');
+            try {
+                const response = await fetch(YYLR_REGISTER_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'updateShirt', token: TOKEN, size: size })
+                });
+                const r = await response.json();
+                if (!r.ok) { showError(r.error); return; }
+                currentSize = r.size;
+                const changed = r.previousSize && r.previousSize !== r.size;
+                document.getElementById('done-title').innerText = changed ? 'Size Updated!' : 'Size Confirmed!';
+                document.getElementById('done-name').innerText = r.firstName ? ', ' + r.firstName : '';
+                document.getElementById('done-size').innerText = r.size;
+                document.getElementById('done-size-name').innerText = SIZE_NAMES[r.size] || '';
+                document.getElementById('done-detail').innerText = changed
+                    ? `Your quarter-zip size has been updated from ${r.previousSize} to ${r.size}.`
+                    : `Your quarter-zip size is confirmed as ${r.size}.`;
+                renderGrid();
+                history.replaceState(null, '', `?t=${TOKEN}&s=${r.size}`);
+                show('step-done');
+            } catch (e) {
+                console.error(e);
+                showError("We couldn't reach the registration system. Please check your connection and try again.");
+            }
+        }
+    </script>
+</body>
+</html>
